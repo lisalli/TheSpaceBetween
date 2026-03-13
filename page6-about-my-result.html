@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet" />
+  <title>About My Result</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="top-link" href="about.html">ABOUT THIS SURVEY</a>
+    <button class="btn" onclick="location.href='page2-result-home.html'" style="margin-top:0">Back</button>
+
+    <section class="result-card" id="resultCard">
+      <p id="resultText"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const current = getCurrentSubmission();
+    if (!current) {
+      location.href = 'page5-submit-mono.html';
+    } else {
+      const state = getCurrentStateMeta();
+      const card = document.getElementById('resultCard');
+      card.style.background = `${current.color}dd`;
+      card.style.boxShadow = `0 0 70px ${current.color}`;
+      document.getElementById('resultText').textContent = state.desc;
+    }
+  </script>
+</body>
+</html>

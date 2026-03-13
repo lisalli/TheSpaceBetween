@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet" />
+  <title>Result Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page{
+      min-height:100vh;
+      justify-content:flex-start;
+    }
+    .stack-center{
+      width:100%;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      min-height:0;
+    }
+    .hero-blob{
+      width:min(82vw, 460px);
+      height:min(46vh, 430px);
+      min-height:220px;
+      margin:12px auto 0;
+      overflow:visible;
+      flex-shrink:0;
+      margin-top: 50px;
+    }
+    .center-buttons{
+      margin-top:24px;
+      gap:24px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="top-link" href="about.html">ABOUT THIS SURVEY</a>
+    <button class="btn" onclick="location.href='page5-submit-mono.html'" style="margin-top:0">Back to Start</button>
+
+    <div class="stack-center">
+      <div class="hero-blob" id="heroBlob"></div>
+      <div class="center-buttons">
+        <button class="btn" onclick="location.href='page3-collective.html'">View the collective</button>
+        <button class="btn" onclick="location.href='page6-about-my-result.html'">About my result</button>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    const current = getCurrentSubmission();
+    if (!current) {
+      location.href = 'page5-submit-mono.html';
+    } else {
+      renderHeroBlob(document.getElementById('heroBlob'), current);
+    }
+  </script>
+</body>
+</html>

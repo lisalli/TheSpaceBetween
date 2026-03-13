@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet" />
+  <title>Survey · Start</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="top-link" href="about.html">ABOUT THIS SURVEY</a>
+    <h1 class="title">How Strongly Do These Elements Live in You?</h1>
+
+    <section class="survey-wrap" id="surveyRows"></section>
+    <button class="btn" id="submitBtn">Submit</button>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const survey = renderSurveyRows('surveyRows', {
+      interactive: true,
+      cloud: false,
+      glowDots: true,
+      pathStrokeWidth: 20,
+      pathOpacity: 0.68,
+    });
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const values = survey.getValues();
+      addSubmission(values);
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet" />
+  <title>About This Survey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="info">
+      <h2>About This Survey</h2>
+      <p>
+        This project explores the factors that influence our inner states. By adjusting the sliders,
+        each participant maps how strongly different elements are present in them. Every submission
+        becomes a polygon in the map. As more people contribute, the overlapping shapes reveal shared
+        patterns, differences, and quiet similarities. The goal is to show that many of the forces
+        we think are personal or isolating are actually widely shared. You’re not alone in what shapes you.
+      </p>
+    </section>
+
+    <button class="btn" id="backBtn">Back</button>
+  </main>
+
+  <script>
+    document.getElementById('backBtn').addEventListener('click', () => history.back());
+  </script>
+</body>
+</html>
+
